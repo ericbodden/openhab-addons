@@ -62,14 +62,14 @@ public class PowerService implements PhilipsTVService {
             if (command instanceof RefreshType) {
                 PowerStateDTO powerStateDTO = getPowerState();
                 if (powerStateDTO.isPoweredOn()) {
-                    handler.postUpdateThing(ThingStatus.ONLINE, ThingStatusDetail.NONE, "online.online");
+                    handler.postUpdateThing(ThingStatus.ONLINE, ThingStatusDetail.NONE, "online.online", false);
                 } else if (powerStateDTO.isStandby()) {
-                    handler.postUpdateThing(ThingStatus.ONLINE, ThingStatusDetail.NONE, "online.standby");
+                    handler.postUpdateThing(ThingStatus.ONLINE, ThingStatusDetail.NONE, "online.standby", false);
                     if (powerStateDTO.isStandbyKeep()) {
                         handler.checkPendingPowerOn();
                     }
                 } else {
-                    handler.postUpdateThing(ThingStatus.OFFLINE, ThingStatusDetail.NONE, EMPTY);
+                    handler.postUpdateThing(ThingStatus.OFFLINE, ThingStatusDetail.NONE, EMPTY, false);
                 }
             } else if (command instanceof OnOffType) {
                 setPowerState((OnOffType) command);

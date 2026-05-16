@@ -530,9 +530,14 @@ public class PhilipsTVConnectionManager implements DiscoveryListener {
     }
 
     public synchronized void postUpdateThing(ThingStatus status, ThingStatusDetail statusDetail, String msg) {
+        postUpdateThing(status, statusDetail, msg, true);
+    }
+
+    public synchronized void postUpdateThing(ThingStatus status, ThingStatusDetail statusDetail, String msg,
+            boolean refreshPowerState) {
         logger.trace("postUpdateThing {} {} {}", status, statusDetail, msg);
         if (status == ThingStatus.ONLINE) {
-            if (!config.skipPowerRefresh) {
+            if (refreshPowerState && !config.skipPowerRefresh) {
                 PhilipsTVService powerService = channelServices.get(CHANNEL_POWER);
                 if (powerService != null) {
                     powerService.handleCommand(CHANNEL_POWER, RefreshType.REFRESH);
